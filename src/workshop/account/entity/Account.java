@@ -1,4 +1,4 @@
-package workshop.account.entity;
+jjgipackage workshop.account.entity;
 
 import workshop.account.exception.InsufficientBalanceException;
 
