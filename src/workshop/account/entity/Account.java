@@ -1,5 +1,7 @@
 package workshop.account.entity;
 
+import workshop.account.exception.InsufficientBalanceException;
+
 public class Account {
 	// 고객번호
 	private String custId;
@@ -48,8 +50,18 @@ public class Account {
 	}
 
 	// 출금
-	public void withdraw(int amount) {
+	public void withdraw(int amount) throws InsufficientBalanceException {
+		if(this.balance < amount) {
+			//InsufficientBalanceException 강제로 발생시킴
+			throw new InsufficientBalanceException("잔액이 부족합니다. 현재 잔액은 =", this.balance);
+		}
 		this.balance -= amount;
+	}
+
+	// Object 부모 클래스가 상속해준 toString() 메서드를 재정의(overriding)하기
+	@Override
+	public String toString() {
+		return "Account [custId=" + custId + ", acctId=" + acctId + ", balance=" + balance + "]";
 	}
 
 }
