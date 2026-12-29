@@ -8,6 +8,19 @@ public class Account {
 	// 잔액
 	private int balance;
 
+	// default constructor
+	public Account() {
+		System.out.println(this.getClass().getName() + "기본생성자 호출됨");
+	}
+
+	// 생성자 중복 정의 (overloaded constructor)
+	public Account(String custId, String acctId, int balance) {
+		super();
+		this.custId = custId;
+		this.acctId = acctId;
+		this.balance = balance;
+	}
+
 	// getter, setter
 	public String getCustId() {
 		return custId;
@@ -27,6 +40,16 @@ public class Account {
 
 	public int getBalance() {
 		return balance;
+	}
+
+	// 입금
+	public void deposit(int amount) {
+		this.balance += amount;
+	}
+
+	// 출금
+	public void withdraw(int amount) {
+		this.balance -= amount;
 	}
 
 }
