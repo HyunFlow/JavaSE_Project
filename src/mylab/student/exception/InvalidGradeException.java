@@ -11,5 +11,4 @@ public class InvalidGradeException extends Exception {
 	public int getInputGrade() {
 		return inputGrade;
 	}
-	
 }

@@ -4,7 +4,20 @@ public class TestIntArray {
 
 	public static void main(String[] args) {
 		//TODO int 타입의 1차원 배열을 연습해봄 완성을 덜함
+		int[] numbers = new int[10];
+		numbers[0] = 10;
+		System.out.println(numbers);
+		System.out.println(numbers[0]);
 		
+		System.out.println("기존 for loop 사용");
+		for(int i=0; i < numbers.length; i++) {
+			numbers[i] = i+1;
+			System.out.println(numbers[i]);
+		}
+		System.out.println("Enhanced for loop 사용");
+		for(int val:numbers) {
+			System.out.println(val);
+		}
 		//int 타입의 배열을 선언
 		int[] nums;
 		int nums2[] = {100,200,300,400,500,600};
